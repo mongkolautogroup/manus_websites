@@ -22,8 +22,6 @@ import {
 } from "lucide-react";
 import { analyseNumber, getPairs, type NumerologyAnalysis, type PairMeaning, type ReadingCategory } from "@/lib/numerology";
 
-const EXAMPLE_NUMBER = "0917891519";
-
 const CATEGORY_META: Record<ReadingCategory, { icon: typeof Sparkles; tone: string }> = {
   "การสื่อสาร": { icon: Eye, tone: "gold" },
   "การเงิน": { icon: WalletCards, tone: "green" },
@@ -184,11 +182,6 @@ export default function Home() {
     window.setTimeout(() => document.getElementById("results")?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
   };
 
-  const fillExample = () => {
-    setPhone(EXAMPLE_NUMBER);
-    setError("");
-  };
-
   const reset = () => {
     setAnalysis(null);
     setPhone("");
@@ -199,9 +192,9 @@ export default function Home() {
   return (
     <main className="site-shell">
       <header className="site-header">
-        <a className="brand" href="#top" aria-label="ลิขิตเลขา หน้าหลัก">
+        <a className="brand" href="#top" aria-label="เลขศาสตร์.com หน้าหลัก">
           <img src="/manus-storage/likhitlekha-seal_194682c3.png" alt="" className="brand__seal" />
-          <span className="brand__copy"><strong>ลิขิตเลขา</strong><small>THE NUMBER MANUSCRIPT</small></span>
+          <span className="brand__copy"><strong>เลขศาสตร์.com</strong><small>THE NUMBER MANUSCRIPT</small></span>
         </a>
         <nav className="header-nav" aria-label="เมนูหลัก">
           <a href="#how-it-works">วิธีอ่าน</a>
@@ -216,9 +209,9 @@ export default function Home() {
         <div className="hero-orbit hero-orbit--two" aria-hidden="true" />
         <div className="hero-content">
           <div className="hero-copy">
-            <span className="eyebrow eyebrow--hero">ศาสตร์แห่งคู่เลข · ฉบับลิขิตเลขา</span>
+            <span className="eyebrow eyebrow--hero">ศาสตร์แห่งคู่เลข · ฉบับเลขศาสตร์.com</span>
             <h1>ทุกเบอร์มีเรื่องเล่า<br /><em>ให้ตัวเลขเป็นคนเล่า</em></h1>
-            <p className="hero-description">เปิดความหมายที่ซ่อนอยู่ในเบอร์มือถือของคุณ อ่านพลังเป็นคู่ตั้งแต่หลักที่ 4 แล้วมองเห็นภาพรวมที่กำลังเคลื่อนไหวอยู่ข้างใน</p>
+            <p className="hero-description">ตัวเลขที่คุณกดโทรออกทุกวัน อาจกำลังบอกเล่าจังหวะบางอย่างของชีวิตให้คุณฟังอยู่เงียบ ๆ เปิดหน้าคำพยากรณ์ แล้วปล่อยให้ความหมายของแต่ละคู่เลขค่อย ๆ เผยตัวออกมาเป็นภาพรวมของคุณ</p>
             <div className="hero-promise"><span><Check size={14} /> อ่านเป็นคู่ ไม่ตัดสินจากผลรวมอย่างเดียว</span><span><Check size={14} /> สรุปให้เห็นทั้งพลังเด่นและจุดที่ควรมีสติ</span></div>
           </div>
 
@@ -226,35 +219,34 @@ export default function Home() {
             <div className="oracle-form-card__seal"><img src="/manus-storage/likhitlekha-seal_194682c3.png" alt="ตราลิขิตเลขา" /></div>
             <span className="eyebrow eyebrow--small">เปิดหน้าคำพยากรณ์</span>
             <h2>เบอร์ของคุณ<br /><em>กำลังบอกอะไร</em></h2>
+            <div className="oracle-card__ritual"><span>บทที่ 01</span><span className="oracle-card__ritual-line" /><span>เปิดม่านตัวเลข</span></div>
             <form onSubmit={handleSubmit} noValidate>
-              <label htmlFor="phone">กรอกเบอร์มือถือ 10 หลัก</label>
+              <label htmlFor="phone">ใส่ตัวเลขที่ติดตัวคุณทุกวัน</label>
               <div className={`phone-input ${error ? "phone-input--error" : ""}`}>
-                <span>+66</span>
-                <input id="phone" inputMode="numeric" autoComplete="tel" maxLength={10} value={phone} onChange={(event) => setPhone(event.target.value.replace(/\D/g, "").slice(0, 10))} placeholder="0917891519" aria-describedby={error ? "phone-error" : "phone-hint"} />
+                <input id="phone" inputMode="numeric" autoComplete="tel" maxLength={10} value={phone} onChange={(event) => setPhone(event.target.value.replace(/\D/g, "").slice(0, 10))} placeholder="กรอกตัวเลข 10 หลัก" aria-describedby={error ? "phone-error" : "phone-hint"} />
               </div>
-              {error ? <p id="phone-error" className="form-error">{error}</p> : <p id="phone-hint" className="form-hint">ไม่ต้องเว้นวรรค · ไม่บันทึกข้อมูลของคุณ</p>}
+              {error ? <p id="phone-error" className="form-error">{error}</p> : <p id="phone-hint" className="form-hint">ตัวเลข 10 หลัก · อ่านจากหลักที่ 4 ถึงหลักสุดท้าย · ไม่บันทึกข้อมูล</p>}
               <button className="primary-button" type="submit"><span>เปิดคำทำนาย</span><ArrowRight size={18} /></button>
             </form>
-            <button className="example-button" type="button" onClick={fillExample}>ลองดูตัวอย่าง 091 789 1519</button>
           </div>
         </div>
         <div className="hero-bottom-note"><span>01 / 03</span><span className="hero-bottom-note__line" /><span>เริ่มต้นจากตัวเลขที่อยู่ใกล้ตัวที่สุด</span><ArrowDown size={16} /></div>
       </section>
 
       <section id="how-it-works" className="method-section">
-        <div className="method-intro"><span className="eyebrow">THE METHOD / วิธีอ่าน</span><h2>ไม่ใช่คำตัดสิน<br /><em>แต่คือกระจกอีกบาน</em></h2><p>เลขศาสตร์เป็นศาสตร์ความเชื่อที่ช่วยให้เราหยุดมองรูปแบบบางอย่างในตัวเอง ลิขิตเลขาเรียบเรียงความหมายจากคู่เลขให้เป็นภาษาที่นำไปคิดต่อได้</p></div>
+        <div className="method-intro"><span className="eyebrow">THE METHOD / วิธีอ่าน</span><span className="section-page-mark">เล่มที่ 01 · เปิดจากคู่เลข</span><h2>ไม่ใช่คำตัดสิน<br /><em>แต่คือกระจกอีกบาน</em></h2><p>ศาสตร์ตัวเลขไม่ได้บอกว่าชีวิตของคุณจะต้องเป็นเช่นไร หากเป็นเหมือนหน้ากระดาษที่ชวนให้หยุดมองรูปแบบบางอย่างในตัวเอง เลขศาสตร์.com จึงเรียบเรียงความหมายจากคู่เลขให้เป็นถ้อยคำที่พาคุณค่อย ๆ อ่านใจตัวเองไปพร้อมกับอ่านตัวเลข</p></div>
         <div className="method-steps">
-          <div className="method-step"><span>01</span><div><h3>เว้นสามตัวแรก</h3><p>เราไม่นำรหัสนำหน้าเครือข่ายมาปนกับการอ่านพลังหลัก</p></div></div>
-          <div className="method-step"><span>02</span><div><h3>อ่านต่อเนื่องหกคู่</h3><p>ตัวอย่าง 0917891519 จะกลายเป็น 78 · 89 · 91 · 15 · 51 · 19</p></div></div>
-          <div className="method-step"><span>03</span><div><h3>สรุปเป็นภาพรวม</h3><p>รวมธีมที่ปรากฏซ้ำ เพื่อมองทั้งคนที่เหมาะและจุดที่ควรมีสติ</p></div></div>
+          <div className="method-step"><span>01</span><div><h3>เว้นสามตัวแรก</h3><p>เราวางสามตัวแรกไว้เป็นเพียงทางผ่าน แล้วเปิดพื้นที่ให้เลขคู่ด้านหลังได้เล่าเรื่องของมันอย่างเต็มเสียง</p></div></div>
+          <div className="method-step"><span>02</span><div><h3>อ่านต่อเนื่องหกคู่</h3><p>ระบบจะมองความหมายของตัวเลขที่เรียงต่อกันเป็นคู่ ตั้งแต่หลักที่ 4 จนถึงหลักสุดท้าย เพื่อให้เห็นจังหวะพลังที่เชื่อมโยงกัน</p></div></div>
+          <div className="method-step"><span>03</span><div><h3>สรุปเป็นภาพรวม</h3><p>รวมธีมที่ปรากฏซ้ำ แล้วร้อยเรียงเป็นภาพของพลังเด่น คนที่เหมาะ และจุดที่ควรมีสติในจังหวะนี้ของชีวิต</p></div></div>
         </div>
       </section>
 
       {analysis ? <ReadingResults analysis={analysis} onReset={reset} /> : (
-        <section className="empty-reading"><div className="empty-reading__line" /><BookOpen size={20} /><p>คำพยากรณ์จะปรากฏตรงนี้<br /><span>เมื่อคุณเปิดหน้าด้วยเบอร์ของตัวเอง</span></p><div className="empty-reading__line" /></section>
+        <section className="empty-reading"><div className="empty-reading__line" /><BookOpen size={20} /><p>หน้าคำพยากรณ์ยังปิดอยู่<br /><span>เมื่อคุณพร้อม ให้ตัวเลขพาคุณเปิดหน้าแรกของเรื่องเล่า</span></p><div className="empty-reading__line" /></section>
       )}
 
-      <footer className="site-footer"><div className="footer-brand"><img src="/manus-storage/likhitlekha-seal_194682c3.png" alt="" /><span>ลิขิตเลขา</span></div><p>อ่านเพื่อสะท้อนตัวเอง · ใช้ชีวิตด้วยวิจารณญาณ</p><div className="footer-source"><span>เรียบเรียงจากแนวคิดเลขศาสตร์สาธารณะ</span><span className="footer-source__links"><a href="https://www.berded.in.th/" target="_blank" rel="noreferrer">เบอร์เด็ด</a><a href="https://somjade.com/ber/" target="_blank" rel="noreferrer">สมเจดจ์</a><a href="https://decoder159.com/" target="_blank" rel="noreferrer">Decoder159</a><a href="https://www.uraisiri.com/content/13204/" target="_blank" rel="noreferrer">อุไรสิริ</a></span></div></footer>
+      <footer className="site-footer"><div className="footer-brand"><img src="/manus-storage/likhitlekha-seal_194682c3.png" alt="" /><span>เลขศาสตร์.com</span></div><p>อ่านเพื่อสะท้อนตัวเอง · ใช้ชีวิตด้วยวิจารณญาณ</p><div className="footer-mantra">ทุกตัวเลขมีจังหวะของมัน · ทุกคำทำนายมีไว้ให้คุณมองเห็นตัวเองชัดขึ้น</div></footer>
     </main>
   );
 }
