@@ -29,3 +29,10 @@
 - [x] ตรวจสอบ URL ภาพ 4 ไฟล์ว่าเข้าถึงได้และส่งคืนชนิดไฟล์ภาพที่ถูกต้อง
 - [x] แทนที่ URL `/manus-storage/...` ด้วย URL CDN ในภาพพื้นหลัง ตราโลโก้ และลวดลายวงโคจร
 - [x] ตรวจ production build และภาพหน้าเว็บหลังย้าย CDN ก่อนบันทึก checkpoint
+
+## ส่งโค้ดขึ้น GitHub เพื่อเตรียม Netlify
+
+- [ ] ตรวจสิทธิ์ GitHub และยืนยันว่า repository `mongkolautogroup/manus_websites` พร้อมรับโค้ด
+- [ ] เพิ่ม configuration สำหรับ Netlify และตรวจ production build
+- [ ] commit และ push โค้ดล่าสุดขึ้น branch `main`
+- [ ] ตรวจสอบไฟล์บน GitHub และสรุปค่าที่ใช้เชื่อม Netlify
