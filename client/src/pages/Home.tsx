@@ -63,6 +63,7 @@ function PairCard({ pair, index }: { pair: PairMeaning; index: number }) {
       {open && (
         <div className="pair-card__body">
           <p className="pair-card__summary">{pair.summary}</p>
+          {pair.sourceMeaning && <div className="pair-card__source"><span>แก่นความหมายของคู่เลข</span><p>{pair.sourceMeaning}</p></div>}
           <div className="pair-card__columns">
             <div>
               <span className="eyebrow eyebrow--small">ด้านส่งเสริม</span>

@@ -4,6 +4,8 @@
  * a belief-based interpretation rather than a scientific prediction.
  */
 
+import { SUPPLIED_PAIR_MEANINGS, type SuppliedPairMeaning } from "./suppliedMeanings";
+
 export type ReadingCategory =
   | "การสื่อสาร"
   | "การเงิน"
@@ -21,6 +23,7 @@ export type PairMeaning = {
   summary: string;
   strength: string;
   caution: string;
+  sourceMeaning?: string;
   tags: ReadingCategory[];
   score: number;
 };
@@ -58,73 +61,73 @@ const DIGIT_PROFILES: Record<string, DigitProfile> = {
     score: 3,
   },
   "1": {
-    name: "ภาวะผู้นำ",
-    essence: "ความกล้าและการตัดสินใจ",
-    positive: "เหมาะกับการเริ่มต้น ลงมือ และพาตัวเองไปข้างหน้า",
+    name: "ภาวะผู้นำและชื่อเสียง",
+    essence: "ความเป็นผู้นำ อำนาจ และชื่อเสียง",
+    positive: "เหมาะกับการเริ่มต้น ลงมือ ตัดสินใจ และพาตัวเองไปข้างหน้า",
     caution: "ระวังแบกทุกอย่างไว้คนเดียวหรือรีบตัดสินใจเกินไป",
     tags: ["ความก้าวหน้า", "วินัย"],
     score: 4,
   },
   "2": {
-    name: "ความอ่อนโยน",
-    essence: "ความเข้าใจและแรงสนับสนุน",
-    positive: "รับฟังคนรอบข้างได้ดีและสร้างความสัมพันธ์ที่นุ่มนวล",
+    name: "เสน่ห์และความอ่อนหวาน",
+    essence: "เสน่ห์ ความอ่อนหวาน และความเข้าใจ",
+    positive: "รับฟังคนรอบข้างได้ดี สร้างความสัมพันธ์ที่นุ่มนวล และดึงดูดใจผู้คน",
     caution: "ระวังเก็บความรู้สึกมากเกินจนเสียจังหวะของตัวเอง",
     tags: ["ความรัก", "สมดุลใจ"],
     score: 4,
   },
   "3": {
-    name: "แรงขับ",
-    essence: "ความกล้าแข่งขันและพลังลงมือ",
-    positive: "มีแรงผลักให้ฝ่าด่านและไม่ยอมแพ้ง่าย ๆ",
+    name: "ความกล้าหาญและความขยัน",
+    essence: "ความกล้าหาญ ความขยัน และพลังลงมือ",
+    positive: "มีแรงผลักให้ฝ่าด่าน ขยัน และไม่ยอมแพ้ง่าย ๆ",
     caution: "ควรเว้นจังหวะก่อนตอบโต้ เพื่อไม่ให้ความเร็วกลายเป็นความร้อน",
     tags: ["ความก้าวหน้า", "วินัย"],
     score: 3,
   },
   "4": {
-    name: "วาทศิลป์",
-    essence: "ความคิดไวและการสื่อสาร",
-    positive: "จับประเด็นเก่ง อธิบายเรื่องยากให้คนเข้าใจได้ง่าย",
+    name: "การค้าและการเจรจา",
+    essence: "การค้า การเจรจา และไหวพริบ",
+    positive: "จับประเด็นเก่ง อธิบายเรื่องยากให้คนเข้าใจง่าย และต่อรองได้ดี",
     caution: "คำพูดที่เร็วเกินไปอาจทำให้คนฟังตีความคลาดเคลื่อน",
     tags: ["การสื่อสาร", "ความสร้างสรรค์"],
     score: 4,
   },
   "5": {
-    name: "ปัญญา",
-    essence: "ความรู้ เหตุผล และความสุขุม",
-    positive: "เรียนรู้ไว คิดเป็นระบบ และมีผู้ใหญ่ให้ความไว้วางใจ",
+    name: "ปัญญาและคุณธรรม",
+    essence: "ปัญญา ความรอบรู้ คุณธรรม และความสุขุม",
+    positive: "เรียนรู้ไว คิดเป็นระบบ มีคุณธรรม และมีผู้ใหญ่ให้ความไว้วางใจ",
     caution: "อย่าคิดรอบคอบจนพลาดโอกาสที่ควรลอง",
     tags: ["ความก้าวหน้า", "สมดุลใจ"],
     score: 5,
   },
   "6": {
-    name: "เสน่ห์",
-    essence: "สุนทรียะ ความรัก และแรงดึงดูด",
-    positive: "สร้างความประทับใจเก่งและมองเห็นคุณค่าของสิ่งสวยงาม",
+    name: "ความรัก ศิลปะ และเสน่ห์",
+    essence: "ความรัก ศิลปะ เสน่ห์ และสุนทรียะ",
+    positive: "สร้างความประทับใจเก่ง รักความงาม และมองเห็นคุณค่าของสิ่งสวยงาม",
     caution: "ควรวางขอบเขตเรื่องการใช้เงินและการเอาใจคนอื่น",
     tags: ["การเงิน", "ความรัก", "ความสร้างสรรค์"],
     score: 4,
   },
   "7": {
-    name: "ความเพียร",
-    essence: "วินัยและการฝ่าฟัน",
-    positive: "อดทนกับงานระยะยาวและค่อย ๆ สร้างความมั่นคงได้",
+    name: "อุปสรรคและความเพียร",
+    essence: "บททดสอบ วินัย และการฝ่าฟัน",
+    positive: "อดทนกับงานระยะยาว ค่อย ๆ สร้างความมั่นคง และเติบโตจากบททดสอบได้",
     caution: "อย่ากดดันตัวเองจนลืมพักหรือกลายเป็นคนคิดหนักเกินจำเป็น",
     tags: ["วินัย", "ความก้าวหน้า"],
     score: 3,
   },
   "8": {
-    name: "พลังบริหาร",
-    essence: "ความทะเยอทะยานและการพลิกเกม",
-    positive: "กล้ารับโอกาสใหญ่ แก้ปัญหาเฉพาะหน้า และมองเห็นช่องทาง",
+    name: "โชคลาภและการเสี่ยง",
+    essence: "โชคลาภ ความทะเยอทะยาน และการพลิกเกม",
+    positive: "กล้ารับโอกาสใหญ่ แก้ปัญหาเฉพาะหน้า และมองเห็นช่องทางทำเงิน",
     caution: "ต้องมีสติเรื่องความเสี่ยง การใช้อำนาจ และความหลงใหล",
     tags: ["การเงิน", "ความก้าวหน้า"],
     score: 3,
   },
   "9": {
-    name: "ญาณ",
-    essence: "อุดมการณ์และความรู้สึกไว",
-    positive: "มีเซนส์กับคนและสถานการณ์ สนใจสิ่งที่มีความหมายลึกซึ้ง",
+    name: "ญาณและวาสนาบารมี",
+    essence: "พลังสิ่งศักดิ์สิทธิ์ ญาณ วาสนา และต่างประเทศตามความเชื่อ",
+    positive: "มีเซนส์กับคนและสถานการณ์ สนใจสิ่งที่มีความหมายลึกซึ้ง และมองไกลกว่ากรอบเดิม",
     caution: "ควรตรวจสอบข้อเท็จจริงควบคู่กับความรู้สึกเสมอ",
     tags: ["ลางสังหรณ์", "สมดุลใจ"],
     score: 4,
@@ -258,6 +261,48 @@ function uniqueTags(tags: ReadingCategory[]): ReadingCategory[] {
   return Array.from(new Set(tags));
 }
 
+function tagsFromSuppliedMeaning(pair: string, source: SuppliedPairMeaning): ReadingCategory[] {
+  const text = `${source.title} ${source.meaning}`;
+  const inferred: ReadingCategory[] = [];
+  if (/เงิน|ลาภ|ร่ำรวย|ทรัพย์|ค้า|ขาย|ธุรกิจ|การเงิน|มรดก/.test(text)) inferred.push("การเงิน");
+  if (/รัก|เสน่ห์|ครอบครัว|คู่ครอง|เมตตา|มิตร|นิยม/.test(text)) inferred.push("ความรัก");
+  if (/เจรจา|พูด|ขาย|ไหวพริบ|สื่อสาร/.test(text)) inferred.push("การสื่อสาร");
+  if (/สำเร็จ|ตำแหน่ง|อำนาจ|ผู้นำ|ชื่อเสียง|ก้าวหน้า|เด่นดัง/.test(text)) inferred.push("ความก้าวหน้า");
+  if (/ศิลปะ|บันเทิง|สวยงาม|จินตนาการ|สร้างสรรค์/.test(text)) inferred.push("ความสร้างสรรค์");
+  if (/อุปสรรค|เหน็ดเหนื่อย|ขยัน|เพียร|ระวัง/.test(text)) inferred.push("วินัย");
+  if (/สิ่งศักดิ์สิทธิ์|ลางสังหรณ์|ต่างประเทศ|วาสนา|เทวดา|ญาณ/.test(text)) inferred.push("ลางสังหรณ์");
+  if (/เปลี่ยนแปลง|ผันผวน|ปฏิวัติ|ขึ้นๆลงๆ/.test(text)) inferred.push("การเปลี่ยนผ่าน");
+  return uniqueTags([...DIGIT_PROFILES[pair[0]].tags, ...DIGIT_PROFILES[pair[1]].tags, ...inferred]).slice(0, 3);
+}
+
+function scoreFromSuppliedMeaning(source: SuppliedPairMeaning): number {
+  const text = `${source.title} ${source.meaning}`;
+  const cautionCount = (text.match(/ระวัง|อุบัติเหตุ|คดี|อุปสรรค|แตกหัก|ผิดหวัง|หนี้|เจ็บป่วย|ร้าย/g) ?? []).length;
+  const positiveCount = (text.match(/สำเร็จ|โชค|ร่ำรวย|มงคล|เจริญ|ดีเยี่ยม|มั่งคั่ง|เด่น/g) ?? []).length;
+  if (cautionCount >= 3) return 2;
+  if (positiveCount >= 3) return 5;
+  if (cautionCount >= 1) return 3;
+  return 4;
+}
+
+function buildSuppliedPair(pair: string, source: SuppliedPairMeaning): PairMeaning {
+  const first = DIGIT_PROFILES[pair[0]];
+  const second = DIGIT_PROFILES[pair[1]];
+  const needsCare = /ระวัง|อุบัติเหตุ|คดี|อุปสรรค|แตกหัก|ผิดหวัง|หนี้|เจ็บป่วย|ร้าย/.test(source.meaning);
+  return {
+    pair,
+    title: source.title,
+    sourceMeaning: source.meaning,
+    summary: `${source.meaning} เมื่อนำมาอ่านเป็นภาพสะท้อนของชีวิต คู่นี้ชวนให้คุณสังเกตว่าพลังของ${first.name}และ${second.name}กำลังปรากฏในวิธีคิด การเลือก และความสัมพันธ์ของคุณอย่างไร`,
+    strength: `ด้านที่นำมาใช้ได้ดีคือ${first.positive} เมื่อเติมความหมายของคู่นี้เข้าไป คุณอาจมองเห็นโอกาสในการใช้ความถนัดให้ชัดขึ้น โดยไม่ต้องเร่งพิสูจน์ตัวเองกับทุกสถานการณ์`,
+    caution: needsCare
+      ? `ข้อความของคู่นี้มีประเด็นให้ใช้สติเป็นพิเศษ จึงควร${first.caution} และ${second.caution} ให้คำทำนายทำหน้าที่เป็นสัญญาณสำหรับวางแผนและดูแลตัวเอง ไม่ใช่เหตุผลให้กังวลล่วงหน้า`
+      : `แม้เป็นคู่ที่มีน้ำหนักเชิงส่งเสริม ก็ควร${first.caution} และ${second.caution} เพื่อให้สิ่งดีที่มีอยู่เติบโตอย่างสมดุลและยั่งยืน`,
+    tags: tagsFromSuppliedMeaning(pair, source),
+    score: scoreFromSuppliedMeaning(source),
+  };
+}
+
 function buildFallbackPair(pair: string): PairMeaning {
   const first = DIGIT_PROFILES[pair[0]];
   const second = DIGIT_PROFILES[pair[1]];
@@ -275,7 +320,17 @@ function buildFallbackPair(pair: string): PairMeaning {
 
 export function getPairMeaning(pair: string): PairMeaning {
   const curated = CURATED_PAIRS[pair];
-  return curated ? { pair, ...curated } : buildFallbackPair(pair);
+  const supplied = SUPPLIED_PAIR_MEANINGS[pair];
+  if (curated) {
+    return {
+      pair,
+      ...curated,
+      title: supplied?.title ?? curated.title,
+      sourceMeaning: supplied?.meaning,
+      tags: supplied ? uniqueTags([...curated.tags, ...tagsFromSuppliedMeaning(pair, supplied)]).slice(0, 3) : curated.tags,
+    };
+  }
+  return supplied ? buildSuppliedPair(pair, supplied) : buildFallbackPair(pair);
 }
 
 export function getPairs(number: string): string[] {
