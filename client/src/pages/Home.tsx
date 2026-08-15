@@ -194,7 +194,7 @@ export default function Home() {
     <main className="site-shell">
       <header className="site-header">
         <a className="brand" href="#top" aria-label="เลขศาสตร์.com หน้าหลัก">
-          <img src="/manus-storage/likhitlekha-seal_194682c3.png" alt="" className="brand__seal" />
+          <img src="https://cloud.sharemyimage.com/2026/08/15/likhitlekha-seal.png" alt="" className="brand__seal" />
           <span className="brand__copy"><strong>เลขศาสตร์.com</strong><small>THE NUMBER MANUSCRIPT</small></span>
         </a>
         <nav className="header-nav" aria-label="เมนูหลัก">
@@ -217,7 +217,7 @@ export default function Home() {
           </div>
 
           <div className="oracle-form-card">
-            <div className="oracle-form-card__seal"><img src="/manus-storage/likhitlekha-seal_194682c3.png" alt="ตราลิขิตเลขา" /></div>
+            <div className="oracle-form-card__seal"><img src="https://cloud.sharemyimage.com/2026/08/15/likhitlekha-seal.png" alt="ตราเลขศาสตร์.com" /></div>
             <span className="eyebrow eyebrow--small">เปิดหน้าคำพยากรณ์</span>
             <h2>เบอร์ของคุณ<br /><em>กำลังบอกอะไร</em></h2>
             <div className="oracle-card__ritual"><span>บทที่ 01</span><span className="oracle-card__ritual-line" /><span>เปิดม่านตัวเลข</span></div>
@@ -247,7 +247,7 @@ export default function Home() {
         <section className="empty-reading"><div className="empty-reading__line" /><BookOpen size={20} /><p>หน้าคำพยากรณ์ยังปิดอยู่<br /><span>เมื่อคุณพร้อม ให้ตัวเลขพาคุณเปิดหน้าแรกของเรื่องเล่า</span></p><div className="empty-reading__line" /></section>
       )}
 
-      <footer className="site-footer"><div className="footer-brand"><img src="/manus-storage/likhitlekha-seal_194682c3.png" alt="" /><span>เลขศาสตร์.com</span></div><p>อ่านเพื่อสะท้อนตัวเอง · ใช้ชีวิตด้วยวิจารณญาณ</p><div className="footer-mantra">ทุกตัวเลขมีจังหวะของมัน · ทุกคำทำนายมีไว้ให้คุณมองเห็นตัวเองชัดขึ้น</div></footer>
+      <footer className="site-footer"><div className="footer-brand"><img src="https://cloud.sharemyimage.com/2026/08/15/likhitlekha-seal.png" alt="" /><span>เลขศาสตร์.com</span></div><p>อ่านเพื่อสะท้อนตัวเอง · ใช้ชีวิตด้วยวิจารณญาณ</p><div className="footer-mantra">ทุกตัวเลขมีจังหวะของมัน · ทุกคำทำนายมีไว้ให้คุณมองเห็นตัวเองชัดขึ้น</div></footer>
     </main>
   );
 }
