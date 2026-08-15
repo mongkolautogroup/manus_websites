@@ -32,7 +32,7 @@
 
 ## ส่งโค้ดขึ้น GitHub เพื่อเตรียม Netlify
 
-- [ ] ตรวจสิทธิ์ GitHub และยืนยันว่า repository `mongkolautogroup/manus_websites` พร้อมรับโค้ด
-- [ ] เพิ่ม configuration สำหรับ Netlify และตรวจ production build
-- [ ] commit และ push โค้ดล่าสุดขึ้น branch `main`
-- [ ] ตรวจสอบไฟล์บน GitHub และสรุปค่าที่ใช้เชื่อม Netlify
+- [x] ตรวจสิทธิ์ GitHub และยืนยันว่า repository `mongkolautogroup/manus_websites` พร้อมรับโค้ด
+- [x] เพิ่ม configuration สำหรับ Netlify และตรวจ production build
+- [x] commit และ push โค้ดล่าสุดขึ้น branch `main`
+- [x] ตรวจสอบไฟล์บน GitHub และสรุปค่าที่ใช้เชื่อม Netlify
