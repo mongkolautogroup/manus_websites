@@ -154,11 +154,11 @@ function ReadingResults({ analysis, onReset }: { analysis: NumerologyAnalysis; o
       <div className="suitable-card">
         <div className="suitable-card__label"><BriefcaseBusiness size={19} /><span className="eyebrow eyebrow--small">เหมาะกับใคร / อาชีพแบบไหน</span></div>
         <div className="suitable-card__content">
-          <h3>คนที่เดินด้วย<br /><em>ความตั้งใจ</em></h3>
+          <h3>{analysis.careerProfile.lineOne}<br /><em>{analysis.careerProfile.lineTwo}</em></h3>
           <div className="career-list">
             {analysis.suitableFor.map((career: string) => <span key={career}>{career}</span>)}
           </div>
-          <p>ชุดอาชีพนี้เป็นการจับคู่จากธีมที่ปรากฏในเลขคู่ เพื่อใช้เป็นแนวทางสะท้อนจุดแข็งของตัวเอง ไม่ได้หมายความว่าคุณจำเป็นต้องเลือกเส้นทางใดเส้นทางหนึ่ง</p>
+          <p>{analysis.careerProfile.description}</p>
         </div>
       </div>
     </section>

@@ -40,6 +40,11 @@ export type NumerologyAnalysis = {
   watchouts: string[];
   overview: string;
   mantra: string;
+  careerProfile: {
+    lineOne: string;
+    lineTwo: string;
+    description: string;
+  };
 };
 
 type DigitProfile = {
@@ -346,6 +351,55 @@ const CAREER_MAP: Partial<Record<ReadingCategory, string[]>> = {
   "ความสร้างสรรค์": ["นักออกแบบ", "นักเขียน", "ครีเอทีฟ", "งานแบรนด์และศิลปะ"],
   "วินัย": ["วิศวกร", "ผู้จัดการโครงการ", "งานระบบ", "งานภาคสนาม"],
   "ลางสังหรณ์": ["นักวิเคราะห์", "นักสร้างแรงบันดาลใจ", "งานสร้างสรรค์", "งานให้คำปรึกษา"],
+  "การเปลี่ยนผ่าน": ["ผู้จัดการการเปลี่ยนแปลง", "ผู้ประกอบการ", "นักวางกลยุทธ์", "งานนวัตกรรม"],
+};
+
+const CAREER_PROFILES: Record<ReadingCategory, { lineOne: string; lineTwo: string; description: string }> = {
+  "การสื่อสาร": {
+    lineOne: "คนที่เปลี่ยนคำพูด",
+    lineTwo: "ให้เป็นประตู",
+    description: "พลังของคุณเด่นเมื่อได้อธิบาย โน้มน้าว เชื่อมคน หรือทำให้เรื่องยากกลายเป็นสิ่งที่จับต้องได้",
+  },
+  "การเงิน": {
+    lineOne: "คนที่มองเห็น",
+    lineTwo: "มูลค่าและโอกาส",
+    description: "คุณมีแนวโน้มมองเห็นช่องทางสร้างคุณค่าและบริหารทรัพยากรได้ดีเมื่อเป้าหมายกับขอบเขตชัดเจน",
+  },
+  "ความรัก": {
+    lineOne: "คนที่เติบโตได้",
+    lineTwo: "เมื่อทำงานกับผู้คน",
+    description: "ความเข้าใจคน การดูแลความสัมพันธ์ และการสร้างบรรยากาศที่ดี คือพลังสำคัญที่ช่วยให้คุณทำงานได้โดดเด่น",
+  },
+  "ความก้าวหน้า": {
+    lineOne: "คนที่พาเป้าหมาย",
+    lineTwo: "ให้เคลื่อนไปข้างหน้า",
+    description: "พลังผลักดันและการตัดสินใจทำให้คุณเหมาะกับบทบาทที่ต้องเริ่มต้น วางทิศทาง และพาทีมผ่านเรื่องสำคัญ",
+  },
+  "สมดุลใจ": {
+    lineOne: "คนที่สร้างคุณค่า",
+    lineTwo: "จากความเข้าใจ",
+    description: "คุณทำได้ดีในพื้นที่ที่ต้องฟังอย่างลึกซึ้ง คิดรอบด้าน และแปลงความเข้าใจให้กลายเป็นการช่วยเหลือที่มีความหมาย",
+  },
+  "ความสร้างสรรค์": {
+    lineOne: "คนที่แปลงจินตนาการ",
+    lineTwo: "ให้จับต้องได้",
+    description: "รสนิยมและความคิดใหม่ของคุณจะโดดเด่นเมื่อได้เล่าเรื่อง ออกแบบ หรือสร้างประสบการณ์ที่ทำให้ผู้คนรู้สึกบางอย่าง",
+  },
+  "วินัย": {
+    lineOne: "คนที่ค่อย ๆ สร้าง",
+    lineTwo: "เส้นทางที่มั่นคง",
+    description: "ความรับผิดชอบและความอดทนคือทุนของคุณ เหมาะกับงานที่ต้องวางระบบ ยืนระยะ และทำให้แผนกลายเป็นผลลัพธ์จริง",
+  },
+  "ลางสังหรณ์": {
+    lineOne: "คนที่มองเห็น",
+    lineTwo: "จังหวะที่ซ่อนอยู่",
+    description: "คุณมีมุมมองที่ไวต่อผู้คนและบริบท จึงเหมาะกับงานวิเคราะห์ สร้างสรรค์ หรือให้คำแนะนำที่ต้องอ่านสิ่งที่อยู่ระหว่างบรรทัด",
+  },
+  "การเปลี่ยนผ่าน": {
+    lineOne: "คนที่กล้าเปลี่ยน",
+    lineTwo: "เพื่อเปิดทางใหม่",
+    description: "คุณรับมือกับการปรับตัวได้ดีเมื่อมีพื้นที่ให้ทดลอง เรียนรู้ และเปลี่ยนความไม่แน่นอนให้เป็นทางเลือกใหม่ของตัวเอง",
+  },
 };
 
 export function analyseNumber(number: string): NumerologyAnalysis {
@@ -360,6 +414,8 @@ export function analyseNumber(number: string): NumerologyAnalysis {
     .sort((a, b) => b[1] - a[1])
     .slice(0, 3)
     .map(([label, value]) => ({ label, value }));
+  const primaryCategory = topCategories[0]?.label ?? "การเปลี่ยนผ่าน";
+  const secondaryCategory = topCategories[1]?.label;
   const suitableFor = Array.from(new Set(topCategories.flatMap(({ label }) => CAREER_MAP[label] ?? []))).slice(0, 6);
   const strongestPair = [...pairs].sort((a, b) => b.score - a.score)[0];
   const gentlestPair = [...pairs].sort((a, b) => a.score - b.score)[0];
@@ -379,5 +435,9 @@ export function analyseNumber(number: string): NumerologyAnalysis {
     watchouts,
     overview,
     mantra: score >= 84 ? "ใช้แสงของตัวเองให้เป็นประโยชน์ต่อคนรอบข้าง" : "ค่อย ๆ วางจังหวะ แล้วให้ความสม่ำเสมอพาไปไกล",
+    careerProfile: {
+      ...CAREER_PROFILES[primaryCategory],
+      description: `${CAREER_PROFILES[primaryCategory].description}${secondaryCategory ? ` เมื่อพลัง${primaryCategory}ทำงานคู่กับ${secondaryCategory} คุณจะยิ่งไปได้ไกลเมื่อเลือกบทบาทที่เปิดโอกาสให้ใช้ทั้งสองด้านอย่างสมดุล` : ""} ชุดอาชีพนี้เป็นแนวทางสะท้อนจุดแข็ง ไม่ใช่ข้อจำกัดของเส้นทางที่คุณเลือกได้`,
+    },
   };
 }
